@@ -1,19 +1,26 @@
-## Launch Script
+# FXPGunZ Linux Launcher
 
-This repository includes `FXPGunZ.sh`, a convenience launcher that:
+A simple launcher script for running FxpGunZ on Linux using Steam Proton.
 
-- Uses your Steam Proton Wine prefix
+## Features
+
+- Uses your existing Steam Proton Wine prefix
 - Launches the FxpGunZ Launcher
 - Applies the required Wine environment variables
 - Enables DXVK shader caching
 - Reduces Wine debug output
-- Waits for the game to start before continuing
+- Waits for the launcher to start before exiting
 
-### Before using the script
+## Requirements
 
-You **must** edit the script to match your installation.
+- Linux
+- Steam
+- Proton
+- Wine (provided through Proton)
 
-Update the following variables:
+## Configuration
+
+Edit the following variables inside `FXPGunZ.sh`:
 
 ```bash
 GAME_DIR="$HOME/.local/share/Steam/steamapps/compatdata/<YOUR_COMPATDATA_ID>/pfx/drive_c/Program Files (x86)/FxpGunZ"
@@ -21,19 +28,13 @@ GAME_DIR="$HOME/.local/share/Steam/steamapps/compatdata/<YOUR_COMPATDATA_ID>/pfx
 export WINEPREFIX="$HOME/.local/share/Steam/steamapps/compatdata/<YOUR_COMPATDATA_ID>/pfx"
 ```
 
-Replace `<YOUR_COMPATDATA_ID>` with the ID of your Steam Proton prefix.
+Replace `<YOUR_COMPATDATA_ID>` with your Steam Proton compatibility prefix ID.
 
-If your game is installed somewhere else, update `GAME_DIR` to point to your FxpGunZ installation.
+If your installation is elsewhere, update `GAME_DIR` accordingly.
 
-### Finding the correct Proton prefix
+## Finding your Proton prefix
 
-Your Proton prefixes are located in:
-
-```text
-~/.local/share/Steam/steamapps/compatdata/
-```
-
-If you're unsure which one contains FxpGunZ, run:
+Run:
 
 ```bash
 find ~/.local/share/Steam/steamapps/compatdata \
@@ -41,18 +42,20 @@ find ~/.local/share/Steam/steamapps/compatdata \
 -name FxpGunZ
 ```
 
-The command will return the directory containing your installation. Use that path to update both `GAME_DIR` and `WINEPREFIX`.
+The returned path will indicate which compatibility folder contains your installation.
 
-### Make the script executable
+## Make the script executable
 
 ```bash
 chmod +x FXPGunZ.sh
 ```
 
-### Launch the game
+## Launch
 
 ```bash
 ./FXPGunZ.sh
 ```
 
-Once configured, the script will launch FxpGunZ using your Steam Proton Wine prefix with the required environment variables already applied.
+The script launches FxpGunZ using your existing Steam Proton prefix. It does **not** modify any game files and is intended only to simplify launching the game on Linux.
+
+Contributions and improvements are welcome.
